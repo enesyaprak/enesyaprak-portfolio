@@ -1,19 +1,39 @@
 ---
 import { site } from '../data/site';
+import { profile } from '../data/profile';
+
 const year = new Date().getFullYear();
+const time = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: profile.timeZone }).format(new Date());
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <p class="muted">© {year} {site.name}</p>
+    <p>© {year} {site.name}</p>
+    <p>{site.location}, saat <span data-clock data-tz={profile.timeZone}>{time}</span></p>
+    <p><a class="link" href="/rss.xml">RSS</a></p>
   </div>
 </footer>
 
+<script>
+  const clock = document.querySelector<HTMLElement>('[data-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: clock.dataset.tz });
+    const tick = () => (clock.textContent = fmt.format(new Date()));
+    tick();
+    window.setInterval(tick, 15_000);
+  }
+</script>
+
 <style>
   .site-footer {
-    margin-top: var(--space-8);
-    padding-block: var(--space-6);
+    padding-block: 1.75rem;
     border-top: 1px solid var(--border);
-    font-size: 0.9rem;
+    color: var(--text-2);
+  }
+  .site-footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 2rem;
   }
 </style>

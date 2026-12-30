@@ -81,6 +81,10 @@
   line-height: 1.6;
   background: var(--bg-1) !important;
 }
+:root[data-theme='dark'] .prose .astro-code,
+:root[data-theme='dark'] .prose .astro-code span {
+  color: var(--shiki-dark) !important;
+}
 .prose pre code {
   font-family: var(--font-mono);
 }

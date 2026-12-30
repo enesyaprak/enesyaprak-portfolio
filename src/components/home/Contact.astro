@@ -1,0 +1,66 @@
+---
+import { profile } from '../../data/profile';
+import CopyButton from '../CopyButton.astro';
+---
+
+<div class="ct">
+  <h2 id="h-iletisim" data-reveal>Bir şey sormak istersen yaz.</h2>
+  <div data-reveal>
+    {
+      profile.emails.map((m) => (
+        <p class="ct__mail">
+          <a href={`mailto:${m}`}>{m}</a>
+          <CopyButton value={m} />
+        </p>
+      ))
+    }
+    <ul class="ct__soc">
+      {profile.socials.map((s) => <li><a class="link" href={s.url} target="_blank" rel="me noopener">{s.label}</a></li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .ct {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+    align-items: end;
+    padding: clamp(1.75rem, 5vw, 4rem);
+    border-radius: 28px;
+    background: var(--bg-1);
+  }
+  .ct h2 {
+    max-width: 14ch;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+  .ct__mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+  }
+  .ct__mail > a {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .ct__mail > a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .ct__soc {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.2rem;
+  }
+  @media (max-width: 800px) {
+    .ct {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 22px;
+    }
+  }
+</style>

@@ -12,7 +12,7 @@ const isActive = (href: string) => {
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a href="/" class="wordmark" aria-label={`${site.name} — ana sayfa`}>enesyaprak.com</a>
+    <a href="/" class="wordmark" aria-label={`${site.name} — ana sayfa`}>{site.name}</a>
 
     <button
       class="nav-toggle"
@@ -74,7 +74,8 @@ const isActive = (href: string) => {
     gap: var(--space-3);
   }
   .wordmark {
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 600;
     letter-spacing: -0.01em;
   }
   .site-nav ul {
@@ -87,8 +88,8 @@ const isActive = (href: string) => {
     display: inline-block;
     padding: 0.45rem 0.8rem;
     border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 550;
     color: var(--text-2);
     transition:
       color var(--dur-fast) var(--ease-out),
@@ -99,8 +100,8 @@ const isActive = (href: string) => {
     background: var(--bg-1);
   }
   .site-nav a[aria-current='page'] {
-    color: var(--accent-ink);
-    background: var(--accent);
+    color: var(--text-1);
+    background: var(--bg-1);
   }
   .nav-toggle {
     display: none;
@@ -126,6 +127,10 @@ const isActive = (href: string) => {
     }
     .site-header__right {
       order: 2;
+      margin-left: auto;
+    }
+    .site-header__inner {
+      gap: 0.6rem;
     }
     .site-nav {
       position: absolute;
@@ -135,6 +140,7 @@ const isActive = (href: string) => {
       display: none;
       padding: var(--space-3) var(--space-4) var(--space-4);
       background: var(--bg-0);
+      color: var(--text-1);
       border-bottom: 1px solid var(--border);
     }
     .site-nav.is-open {

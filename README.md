@@ -17,14 +17,14 @@ Node 24 (`.node-version`). TypeScript 5.9'da sabit; `typescript@7` `astro check`
 ## İçerik
 
 - Blog yazıları: `src/content/blog/*.md` — frontmatter: `title, description, pubDate, updatedDate?, tags[], draft, cover?`
-- Projeler: `src/content/projects/*.md` — frontmatter: `title, summary, stack[], repo?, url?, icon?, status (devam|yayinda|plan), featured, order`. `repo` varsa satır tıklanınca GitHub'a gider.
-- Kişisel bilgiler (tanıtım, teknolojiler, kariyer, eğitim, başarımlar, sosyal hesaplar, e-postalar): `src/data/profile.ts`. Köşeli parantezli değerler placeholder.
+- Projeler: `src/content/projects/*.md` — frontmatter: `title, summary, stack[], repo?, url?, demo? {in, out[]}, status (devam|yayinda|plan), featured, order`. `demo` karttaki örnektir: ne girer, ne çıkar.
+- Kişisel bilgiler (tanıtım, işler, araçlar, kariyer, eğitim, sosyal hesaplar, e-posta, fotoğraf): `src/data/profile.ts`. İşlerde müşteri adı, IP ve adres yazma.
 - Site adı / menü: `src/data/site.ts`
-- Logolar: `src/icons/*.svg` (simple-icons). Yeni logo eklemek için dosyayı koy, `src/components/icons.ts` ve `src/content.config.ts` içindeki listeye adını ekle.
+- Logolar: `src/icons/*.svg` (simple-icons). Dosyayı koymak yeter, listeye eklemek gerekmez.
 
 ## GitHub verisi
 
-- Sol sütundaki katkı ızgarası ve "Son hareketler" build sırasında github.com/enesyaprak'tan çekilir (`src/utils/github.ts`, token gerekmez).
+- Katkı takvimi, sayaçlar ve son push'lar build sırasında github.com/enesyaprak'tan çekilir (`src/utils/github.ts`, token gerekmez).
 - GitHub'a ulaşılamazsa `src/data/contributions.json` ve `src/data/github-activity.json` yedekleri kullanılır. Yedekleri tazelemek için: `npm run contrib:snapshot`
 - Gizlenecek repolar: `src/utils/github.ts` içindeki `HIDDEN` listesi.
 
@@ -35,25 +35,27 @@ Node 24 (`.node-version`). TypeScript 5.9'da sabit; `typescript@7` `astro check`
 
 YAML'da iki nokta (`: `) içeren değerleri tırnak içine al.
 
-## Tasarım
+## Tasarım (30 Aralık 2026)
 
-Onaylı taslak: "Sabit sol" düzen + beyaz-mavi palet (https://claude.ai/artifact/MnoL46UZ3UcU4ozLSy3sSM). Ana sayfa tek sayfa: sol sabit sütun (isim, rol, menü, GitHub katkı ızgarası), sağda teknolojiler, Hakkımda (tanıtım + kariyer + eğitim), Projelerim, Blogum (kaydırıcı), İletişim. Font IBM Plex Sans + JetBrains Mono.
+Sade ve şık: beyaz zemin, açık gri kartlar, tek vurgu rengi (açık temada mavi, koyu temada yeşil). Vurgu yalnızca hareket eden parçada, yeni sürümde ve bağlantılarda. Font: Archivo (başlık), IBM Plex Sans (metin), JetBrains Mono (kod).
 
-Katkı ızgarası şimdilik build anında üretilen örnek veri (`src/components/home/ContribGrid.astro`); gerçek GitHub verisine bağlanabilir.
+Sıra: ad + deploy hattı, Neler yaptım (her işin kendi çizimi, `Work.astro` içinde `visual`), Açık kaynak projeler, araçlar (gruba göre süzülen logo duvarı), Hakkımda, GitHub, Blog, İletişim.
+
+Deploy hattı `src/scripts/pipeline.ts`: gerçek kümeye bağlı değil, simülasyon. Pod silinince ReplicaSet yenisini açar, git push rolling update yapar, +/− replica sayısını değiştirir.
 
 ## Yapı
 
 ```
-src/components/home   Sidebar, ContribGrid, TechOrbs, CareerTimeline, EducationTimeline, ProjectRow, BlogCarousel, ContactBoxes
-src/components        Nav, Footer, Icon, PostCard, ProjectCard, CopyButton, TagPill, BaseHead
-src/layouts           BaseLayout (head, nav, footer, motion), PostLayout (blog yazısı)
+src/components/home   Pipeline, Work, Stack, About, Github, Contact
+src/components        Nav, Footer, Icon, ProjectCard, PostRow, CopyButton, TagPill, ThemeToggle, BaseHead
+src/layouts           BaseLayout, PostLayout (blog yazısı)
 src/pages             index, projeler/, blog/, blog/[id], blog/etiket/[tag], rss.xml, 404
-src/scripts           motion.ts (GSAP ScrollTrigger + Lenis: reveal, zaman çizgisi dolumu, aktif menü), nav.ts, copy.ts
-src/styles            tokens.css (renk/font tokenları), global.css, prose.css (Markdown)
-public/               _headers (güvenlik + cache), _redirects, robots.txt, og.png, favicon.svg
+src/scripts           pipeline.ts (açılış), counters.ts (sayaçlar), motion.ts (GSAP + Lenis), nav.ts, copy.ts
+src/styles            tokens.css (renk/font), global.css, prose.css (Markdown)
+public/               _headers (güvenlik + cache), _redirects, robots.txt, og.png, enes.jpg, favicon.svg
 ```
 
-Animasyonlar `prefers-reduced-motion: no-preference` koşuluna bağlı; JS yoksa veya kullanıcı hareketi azaltmışsa içerik olduğu gibi görünür.
+Animasyonlar `prefers-reduced-motion` tercihine uyar; JS yoksa içerik olduğu gibi görünür.
 
 ## Cloudflare'e yayınlama (tek seferlik kurulum)
 
@@ -84,9 +86,3 @@ dig MX enesyaprak.com +short
 
 Elle deploy gerekirse (Git bağlantısı olmadan): `npx wrangler login && npm run build && npm run cf:deploy`. Yerel test: `npm run build && npm run cf:dev`.
 
-## Yapılacaklar
-
-- [ ] `src/data/site.ts` içindeki GitHub/LinkedIn adreslerini gerçek adreslerle değiştir
-- [ ] `src/pages/hakkimda.astro` deneyim listesini doldur
-- [ ] Örnek projeleri ve blog yazılarını gerçekleriyle değiştir
-- [ ] `public/og.png` görselini istersen yenile (1200×630)

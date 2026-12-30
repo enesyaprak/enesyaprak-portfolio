@@ -3,22 +3,28 @@
 
   /* Beyaz-mavi palet (onaylı taslak: "Sabit sol" + "Beyaz") */
   --bg-0: #ffffff;
-  --bg-1: #f5f7fb;
+  --bg-1: #f5f6f8;
   --bg-2: #eef2f8;
 
   --glass: #ffffff;
   --glass-strong: #f5f7fb;
-  --border: rgba(15, 23, 42, 0.12);
+  --border: rgba(15, 23, 42, 0.1);
   --border-hover: rgba(15, 23, 42, 0.26);
 
   --text-1: #0f172a;
   --text-2: #5b6578;
-  --text-3: #8a94a6;
+  --text-3: #687389;
 
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --accent-dim: rgba(37, 99, 235, 0.1);
   --accent-ink: #ffffff;
+
+  /* Hareket eden parça ve yeni sürüm pod'ları vurgu rengini, duran pod'lar bunu kullanır. */
+  --pod: #d9e0ea;
+  --pod-ink: #334155;
+  --ok: #15803d;
+  --bad: #c62828;
 
   /* katkı ızgarası seviyeleri */
   --c0: #eef2f8;
@@ -27,7 +33,7 @@
   --c3: #4a86f0;
   --c4: #2563eb;
 
-  --font-display: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo Variable', 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -44,9 +50,9 @@
   --space-7: 3rem;
   --space-8: 6rem;
 
-  --container: 74rem;
+  --container: 76rem;
   --container-narrow: 44rem;
-  --header-h: 60px;
+  --header-h: 64px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 0.6s;
@@ -66,11 +72,15 @@
   --border-hover: rgba(139, 148, 158, 0.4);
   --text-1: #e6edf3;
   --text-2: #8b949e;
-  --text-3: #6e7681;
+  --text-3: #848d97;
   --accent: #3fb950;
   --accent-hover: #56d364;
   --accent-dim: rgba(63, 185, 80, 0.15);
   --accent-ink: #04140a;
+  --pod: #30363d;
+  --pod-ink: #c9d1d9;
+  --ok: #3fb950;
+  --bad: #f85149;
   --c0: #161b22;
   --c1: #0e4429;
   --c2: #006d32;

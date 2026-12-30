@@ -3,24 +3,15 @@ export const site = {
   title: 'DevOps Engineer',
   url: 'https://enesyaprak.com',
   description:
-    'Enes Yaprak — DevOps Engineer. Kubernetes, CI/CD, bulut altyapısı ve gözlemlenebilirlik üzerine projeler, notlar ve yazılar.',
+    'Enes Yaprak, DevOps mühendisi. Kubernetes, GitOps ve CI/CD üzerine yaptığım işler, açık kaynak projeler ve notlar.',
   location: 'Eskişehir',
 } as const;
 
-/** Üst menü (blog sayfalarında görünür; ana sayfada masaüstünde sol sütun menüsü kullanılır). */
+/** Üst menü. */
 export const nav = [
-  { href: '/', label: 'Anasayfa' },
+  { href: '/#isler', label: 'İşler' },
+  { href: '/#projeler', label: 'Projeler' },
   { href: '/#hakkimda', label: 'Hakkımda' },
-  { href: '/#projelerim', label: 'Projelerim' },
-  { href: '/blog/', label: 'Blogum' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/#iletisim', label: 'İletişim' },
-] as const;
-
-/** Ana sayfa sol sütun menüsü (bölüm çapaları). */
-export const sideNav = [
-  { href: '#anasayfa', label: 'Anasayfa' },
-  { href: '#hakkimda', label: 'Hakkımda' },
-  { href: '#projelerim', label: 'Projelerim' },
-  { href: '#blogum', label: 'Blogum' },
-  { href: '#iletisim', label: 'İletişim' },
 ] as const;

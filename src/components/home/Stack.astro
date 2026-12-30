@@ -1,0 +1,117 @@
+---
+/** Logo duvarı. Üstteki düğmeler gruba göre süzer: diğerleri soluklaşır. */
+import { profile } from '../../data/profile';
+import Icon from '../Icon.astro';
+
+const color: Record<string, string> = {
+  kubernetes: '#326ce5', docker: '#2496ed', helm: '#0f1689', argo: '#ef7b4d', githubactions: '#2088ff', gitlab: '#fc6d26',
+  sonatype: '#1b9e4b', terraform: '#844fba', ansible: '#e00', linux: '#d9a400', gnubash: '#3f9e2f', python: '#3776ab', go: '#00add8',
+  prometheus: '#e6522c', grafana: '#f46800', graylog: '#ff3633', datadog: '#632ca6', amazonwebservices: '#ff9900', proxmox: '#e57000',
+  vmware: '#607078', cloudflare: '#f38020', fortinet: '#ee3124', nginxproxymanager: '#f15833',
+};
+---
+
+<div class="sk" data-stack>
+  <div class="sk__tabs" role="group" aria-label="Araçları gruba göre süz" data-reveal>
+    <button type="button" aria-pressed="true" data-group="">Hepsi</button>
+    {profile.stack.map((g) => <button type="button" aria-pressed="false" data-group={g.title}>{g.title}</button>)}
+  </div>
+  <ul class="sk__wall" data-reveal>
+    {
+      profile.stack.flatMap((g) =>
+        g.items.map((t) => (
+          <li data-in-group={g.title} style={t.icon && `--c:${color[t.icon] ?? 'var(--accent)'}`}>
+            {t.icon && <Icon name={t.icon} size={40} />}
+            <span>{t.name}</span>
+          </li>
+        ))
+      )
+    }
+  </ul>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-stack]');
+  const tabs = [...(root?.querySelectorAll<HTMLButtonElement>('[data-group]') ?? [])];
+  const items = [...(root?.querySelectorAll<HTMLElement>('[data-in-group]') ?? [])];
+  for (const tab of tabs)
+    tab.addEventListener('click', () => {
+      const g = tab.dataset.group;
+      for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
+      for (const it of items) {
+        it.classList.toggle('is-off', !!g && it.dataset.inGroup !== g);
+        it.classList.toggle('is-on', !!g && it.dataset.inGroup === g);
+      }
+    });
+</script>
+
+<style>
+  .sk__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .sk__tabs button {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    color: var(--text-2);
+    font-weight: 500;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .sk__tabs button:hover {
+    color: var(--text-1);
+    background: var(--bg-1);
+  }
+  .sk__tabs button[aria-pressed='true'] {
+    background: var(--text-1);
+    color: var(--bg-0);
+  }
+  .sk__wall {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: clamp(2rem, 4vw, 3rem) 1rem;
+  }
+  .sk__wall li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.8rem;
+    text-align: center;
+    color: var(--text-2);
+    transition: opacity 0.3s;
+  }
+  .sk__wall :global(svg) {
+    color: var(--text-1);
+    transition:
+      color 0.25s,
+      transform 0.4s var(--ease-out);
+  }
+  .sk__wall li:hover :global(svg) {
+    transform: translateY(-4px);
+  }
+  .sk__wall li:hover :global(svg),
+  .sk__wall li:global(.is-on) :global(svg) {
+    color: var(--c);
+  }
+  :global(:root[data-theme='dark']) .sk__wall li {
+    --c: var(--accent) !important;
+  }
+  .sk__wall li:global(.is-off) {
+    opacity: 0.18;
+  }
+  @media (max-width: 560px) {
+    .sk__wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      font-size: 0.92rem;
+    }
+    .sk__wall :global(svg) {
+      width: 34px;
+      height: 34px;
+    }
+  }
+</style>

@@ -1,0 +1,102 @@
+---
+import { profile } from '../../data/profile';
+import { site } from '../../data/site';
+---
+
+<div class="ab">
+  {
+    profile.photo && (
+      <img class="ab__photo" src={profile.photo} alt={`${site.name}, arkasında açık bilgisayar kasaları`} width="750" height="900" loading="lazy" data-reveal />
+    )
+  }
+  <div class="ab__text">
+    <h2 id="h-hakkimda" data-reveal>Hakkımda</h2>
+    <p class="ab__intro" data-reveal>{profile.intro}</p>
+    <ol class="ab__list">
+      {
+        profile.career.map((c) => (
+          <li class:list={{ now: c.current }} data-reveal>
+            <span class="ab__when">{c.period}</span>
+            <div>
+              <b>{c.role}</b>, {c.orgUrl ? <a class="link" href={c.orgUrl} target="_blank" rel="noopener">{c.org}</a> : c.org}
+              {c.text && <p>{c.text}</p>}
+            </div>
+          </li>
+        ))
+      }
+      {
+        [...profile.education].reverse().slice(0, 1).map((e) => (
+          <li data-reveal>
+            <span class="ab__when">Eğitim</span>
+            <div>
+              <b>{e.school}</b>
+              {e.detail && <p>{e.detail}</p>}
+              <p>{profile.education.slice(0, -1).reverse().map((x) => x.school).join(', ')}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<style>
+  .ab {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .ab__photo {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+  }
+  .ab__intro {
+    margin-top: 1.4rem;
+    font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .ab__list {
+    list-style: none;
+    padding: 0;
+    margin-top: 2.2rem;
+  }
+  .ab__list li {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--border);
+  }
+  .ab__when {
+    color: var(--text-3);
+  }
+  .now .ab__when {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .ab__list p {
+    margin-top: 0.3rem;
+    color: var(--text-2);
+  }
+  @media (max-width: 860px) {
+    .ab {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ab__photo {
+      position: static;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      object-position: 50% 45%;
+    }
+  }
+  @media (max-width: 560px) {
+    .ab__list li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

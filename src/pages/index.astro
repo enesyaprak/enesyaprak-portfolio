@@ -1,155 +1,119 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Sidebar from '../components/home/Sidebar.astro';
-import TechOrbs from '../components/home/TechOrbs.astro';
-import CareerTimeline from '../components/home/CareerTimeline.astro';
-import EducationTimeline from '../components/home/EducationTimeline.astro';
-import ProjectRow from '../components/home/ProjectRow.astro';
-import BlogCarousel from '../components/home/BlogCarousel.astro';
-import ContactBoxes from '../components/home/ContactBoxes.astro';
+import Pipeline from '../components/home/Pipeline.astro';
+import Work from '../components/home/Work.astro';
+import Stack from '../components/home/Stack.astro';
+import About from '../components/home/About.astro';
+import Github from '../components/home/Github.astro';
+import Contact from '../components/home/Contact.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostRow from '../components/PostRow.astro';
 import { profile } from '../data/profile';
+import { site } from '../data/site';
 import { getPosts, getProjects } from '../utils/posts';
 
 const projects = await getProjects();
 const posts = (await getPosts()).slice(0, 4);
-const achievements = profile.achievements.filter((a) => !a.title.startsWith('['));
 ---
 
-<BaseLayout home>
-  <div class="home container">
-    <Sidebar />
-
-    <div class="home__main">
-      <TechOrbs />
-
-      <section class="hs" id="hakkimda" aria-labelledby="h-hakkimda">
-        <h2 id="h-hakkimda" class="hs__title" data-reveal>Hakkımda</h2>
-        <p class="band" data-reveal>{profile.intro}</p>
-
-        <div class="split">
-          <div>
-            <p class="eyebrow hs__eyebrow" data-reveal>Kariyer</p>
-            <CareerTimeline />
-          </div>
-          <div>
-            <p class="eyebrow hs__eyebrow" data-reveal>Eğitim</p>
-            <EducationTimeline />
-          </div>
-        </div>
-
-        {
-          achievements.length > 0 && (
-            <div class="ach" data-reveal-group>
-              <p class="eyebrow hs__eyebrow">Başarımlar</p>
-              {achievements.map((a) => (
-                <div class="ach__item">
-                  <span>{a.title}</span>
-                  <small>{a.year}</small>
-                </div>
-              ))}
-            </div>
-          )
-        }
-      </section>
-
-      <section class="hs" id="projelerim" aria-labelledby="h-projelerim">
-        <h2 id="h-projelerim" class="hs__title" data-reveal>Projelerim</h2>
-        <div class="pl" data-reveal-group>
-          {projects.map((project) => <ProjectRow project={project} />)}
-        </div>
-      </section>
-
-      <section class="hs" id="blogum" aria-labelledby="h-blogum">
-        <h2 id="h-blogum" class="hs__title" data-reveal>Blogum</h2>
-        <div data-reveal>
-          <BlogCarousel posts={posts} />
-        </div>
-        <p class="hs__more" data-reveal>
-          <a class="link" href="/blog/">Tüm yazılar →</a>
-          <a class="link" href="/rss.xml">RSS</a>
+<BaseLayout>
+  <section class="hero container" aria-labelledby="h-hero">
+    <div class="hero__top">
+      <h1 id="h-hero" data-hero>{site.name}</h1>
+      <div class="hero__side" data-hero>
+        <p>
+          <b>DevOps mühendisiyim.</b> Kubernetes kümelerini işletiyor, kodu commit'ten production'a taşıyan hattı kuruyorum ki elle yapılan iş bir daha elle yapılmasın.
         </p>
-      </section>
-
-      <section class="hs" id="iletisim" aria-labelledby="h-iletisim">
-        <h2 id="h-iletisim" class="hs__title" data-reveal>İletişim</h2>
-        <ContactBoxes />
-      </section>
+        <p class="hero__links">
+          {profile.socials.map((s) => <a class="link" href={s.url} target="_blank" rel="me noopener">{s.label}</a>)}
+          <a class="link" href="#iletisim">E-posta</a>
+        </p>
+      </div>
     </div>
-  </div>
+    <div data-hero><Pipeline /></div>
+  </section>
+
+  <section class="sec container" id="isler" aria-labelledby="h-isler">
+    <h2 class="sec__head" id="h-isler" data-reveal>Neler yaptım</h2>
+    <Work />
+  </section>
+
+  <section class="sec container" id="projeler" aria-labelledby="h-projeler">
+    <h2 class="sec__head" id="h-projeler" data-reveal>Açık kaynak projeler</h2>
+    <div data-reveal-group>{projects.map((project) => <ProjectCard project={project} />)}</div>
+  </section>
+
+  <section class="sec container" aria-labelledby="h-stack">
+    <h2 class="sec__head sec__head--tight" id="h-stack" data-reveal>Kullandığım araçlar</h2>
+    <Stack />
+  </section>
+
+  <section class="sec container" id="hakkimda" aria-labelledby="h-hakkimda"><About /></section>
+
+  <section class="sec container" aria-labelledby="h-github"><Github /></section>
+
+  <section class="sec container" id="blog" aria-labelledby="h-blog">
+    <header class="sec__head sec__head--row" data-reveal>
+      <h2 id="h-blog">Blog</h2>
+      <a class="link" href="/blog/">Tüm yazılar</a>
+    </header>
+    <div data-reveal>{posts.map((post) => <PostRow post={post} />)}</div>
+  </section>
+
+  <section class="sec sec--last container" id="iletisim" aria-labelledby="h-iletisim"><Contact /></section>
 </BaseLayout>
 
 <style>
-  .home {
+  .hero {
+    padding-top: clamp(2.5rem, 7vh, 5rem);
+  }
+  .hero__top {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    gap: 4rem;
-    padding-block: 4.5rem 0;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 6vh, 4rem);
   }
-  .home__main {
-    min-width: 0;
+  .hero h1 {
+    margin-left: -0.05em;
+    font-size: clamp(3.4rem, 9.4vw, 7.9rem);
+    line-height: 0.95;
+    letter-spacing: -0.042em;
   }
-  .hs {
-    padding-top: 4.5rem;
+  .hero__side {
+    color: var(--text-2);
+    font-size: clamp(1.05rem, 1.35vw, 1.15rem);
   }
-  .hs__title {
-    margin-bottom: 1.4rem;
+  .hero__side b {
+    color: var(--text-1);
+    font-weight: 600;
   }
-  .hs__eyebrow {
-    margin-bottom: 1.1rem;
-  }
-  .band {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.75rem;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-    line-height: 1.65;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--bg-0)), var(--bg-0));
-  }
-  .split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.75rem;
-    margin-top: 2.5rem;
-  }
-  .ach {
-    margin-top: 2.5rem;
-  }
-  .ach__item {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7rem 0;
-    border-top: 1px solid var(--border);
-    font-weight: 500;
-  }
-  .ach__item:last-child {
-    border-bottom: 1px solid var(--border);
-  }
-  .ach__item small {
-    font-family: var(--font-mono);
-    color: var(--text-3);
-    white-space: nowrap;
-  }
-  .pl {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .hs__more {
-    margin-top: 0.9rem;
+  .hero__links {
     display: flex;
     gap: 1.25rem;
-    font-size: 0.92rem;
+    margin-top: 0.9rem;
+  }
+  .sec {
+    padding-top: clamp(5.5rem, 12vw, 10rem);
+  }
+  .sec--last {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .sec__head {
+    margin-bottom: clamp(1.8rem, 4vw, 3rem);
+  }
+  .sec__head--tight {
+    margin-bottom: 1.4rem;
+  }
+  .sec__head--row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
   }
   @media (max-width: 900px) {
-    .home {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      padding-block: 2.5rem 0;
-    }
-    .hs {
-      padding-top: 3.5rem;
+    .hero__top {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

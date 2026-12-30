@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://enesyaprak.com',
   integrations: [sitemap()],
   markdown: {
-    shikiConfig: { theme: 'github-dark', wrap: false },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, wrap: false },
   },
   vite: {
     // Keep bundled scripts as external files so the CSP can stay `script-src 'self'`.

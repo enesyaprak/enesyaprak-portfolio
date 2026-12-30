@@ -11,10 +11,8 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   modifiedTime?: Date;
-  /** Ana sayfa: masaüstünde üst menü gizlenir, sol sütun menüsü kullanılır. */
-  home?: boolean;
 }
-const { home = false, ...props } = Astro.props;
+const props = Astro.props;
 ---
 
 <!doctype html>
@@ -23,7 +21,7 @@ const { home = false, ...props } = Astro.props;
     <BaseHead {...props} />
     <slot name="head" />
   </head>
-  <body class:list={{ 'is-home': home }}>
+  <body>
     <a class="skip-link" href="#icerik">İçeriğe atla</a>
     <Nav />
     <main id="icerik">
@@ -48,13 +46,5 @@ const { home = false, ...props } = Astro.props;
   }
   .skip-link:focus {
     top: 0.75rem;
-  }
-  @media (min-width: 900px) {
-    body.is-home .site-header {
-      display: none;
-    }
-    body.is-home {
-      scroll-padding-top: 1rem;
-    }
   }
 </style>

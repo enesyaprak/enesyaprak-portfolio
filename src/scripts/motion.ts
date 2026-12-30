@@ -6,8 +6,7 @@ import 'lenis/dist/lenis.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const header = document.querySelector<HTMLElement>('.site-header');
-const headerVisible = () => !!header && getComputedStyle(header).display !== 'none';
-const headerOffset = () => (headerVisible() ? -(header!.offsetHeight + 16) : -24);
+const headerOffset = () => (header ? -(header.offsetHeight + 16) : 0);
 
 /* ---------- smooth scroll ---------- */
 const lenis = new Lenis({ lerp: 0.1 });
@@ -28,29 +27,8 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]'))
   });
 }
 
-/* ---------- active side-nav link (home) ---------- */
-const sideLinks = document.querySelectorAll<HTMLAnchorElement>('[data-side-link]');
-if (sideLinks.length) {
-  for (const link of sideLinks) {
-    const id = link.getAttribute('href')?.slice(1);
-    const section = id ? document.getElementById(id) : null;
-    if (!section) continue;
-    ScrollTrigger.create({
-      trigger: section,
-      start: 'top 45%',
-      end: 'bottom 45%',
-      onToggle: (self) => {
-        if (self.isActive) {
-          for (const other of sideLinks) other.removeAttribute('aria-current');
-          link.setAttribute('aria-current', 'true');
-        }
-      },
-    });
-  }
-}
-
-/* ---------- fill-in timelines & contribution grid (class-based, CSS animates) ---------- */
-for (const el of document.querySelectorAll<HTMLElement>('[data-fill], [data-contrib]')) {
+/* ---------- görününce .is-in alanlar: katkı takvimi dolar, iş akışında paket ilerler ---------- */
+for (const el of document.querySelectorAll<HTMLElement>('[data-contrib], [data-in]')) {
   ScrollTrigger.create({
     trigger: el,
     start: 'top 85%',
@@ -63,14 +41,14 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-fill], [data-cont
 const mm = gsap.matchMedia();
 
 mm.add('(prefers-reduced-motion: no-preference)', () => {
-  const heroFades = gsap.utils.toArray<HTMLElement>('[data-hero-fade]');
+  const heroFades = gsap.utils.toArray<HTMLElement>('[data-hero]');
   if (heroFades.length) {
     gsap.from(heroFades, {
-      y: 18,
+      y: 20,
       autoAlpha: 0,
-      duration: 0.8,
-      stagger: 0.08,
-      ease: 'power2.out',
+      duration: 1,
+      stagger: 0.12,
+      ease: 'power3.out',
     });
   }
 

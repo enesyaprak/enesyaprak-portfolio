@@ -6,15 +6,14 @@ import { getProjects } from '../../utils/posts';
 const projects = await getProjects();
 ---
 
-<BaseLayout title="Projeler" description="Altyapı, CI/CD ve gözlemlenebilirlik üzerine ürettiğim projeler.">
+<BaseLayout title="Projeler" description="Kubernetes, AWS, CI/CD ve yerel LLM üzerine açık kaynak projelerim.">
   <section class="page container">
     <header class="page__header">
-      <p class="eyebrow">Projeler</p>
-      <h1>Ürettiğim işler.</h1>
-      <p class="lead">Çoğu açık kaynak, bazıları iş yerinden anonimleştirilmiş vaka notları.</p>
+      <h1>Açık kaynak projeler</h1>
+      <p class="lead">Kodu GitHub'da duran, kurcalayabileceğin projeler. İş yerinde yaptıklarım <a class="link" href="/#isler">ana sayfada</a>.</p>
     </header>
-    <div class="grid grid--2 grid--3" data-reveal-group>
-      {projects.map((project) => <ProjectCard project={project} />)}
+    <div data-reveal-group>
+      {projects.map((project) => <ProjectCard project={project} level="h2" />)}
     </div>
   </section>
 </BaseLayout>

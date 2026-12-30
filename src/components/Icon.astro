@@ -8,6 +8,7 @@ interface Props {
 }
 const { name, size = 24, class: className } = Astro.props;
 const Svg = icons[name];
+if (!Svg) throw new Error(`İkon yok: src/icons/${name}.svg`);
 ---
 
 <Svg width={size} height={size} fill="currentColor" aria-hidden="true" class={className} />

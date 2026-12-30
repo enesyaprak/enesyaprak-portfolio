@@ -3,84 +3,125 @@ import type { Project } from '../utils/posts';
 
 interface Props {
   project: Project;
+  level?: 'h2' | 'h3';
 }
-const { project } = Astro.props;
-const { title, summary, stack, repo, url } = project.data;
+const { project, level: H = 'h3' } = Astro.props;
+const { title, summary, stack, repo, url, demo, status } = project.data;
+const href = repo ?? url;
+const kind = (l: string) => (l.startsWith('+') ? 'add' : l.startsWith('-') ? 'del' : undefined);
 ---
 
-<article class="project-card glass glass--hover">
-  <div class="project-card__head">
-    <h3>{title}</h3>
-    <div class="project-card__links">
-      {
-        repo && (
-          <a href={repo} target="_blank" rel="noopener" aria-label={`${title} — kaynak kod`} title="Kaynak kod">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
-            </svg>
-          </a>
-        )
-      }
-      {
-        url && (
-          <a href={url} target="_blank" rel="noopener" aria-label={`${title} — canlı`} title="Canlı">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M7 17 17 7M8 7h9v9" />
-            </svg>
-          </a>
-        )
-      }
-    </div>
+<article class="pc">
+  <div class="pc__body">
+    <H class="pc__title">{href ? <a href={href} target="_blank" rel="noopener">{title}</a> : title}</H>
+    <p class="pc__sum">{summary}</p>
+    <p class="pc__stack">{stack.join(', ')}{status === 'devam' && '. Hâlâ geliştiriyorum.'}</p>
+    {
+      href && (
+        <span class="pc__go" aria-hidden="true">
+          {repo ? "GitHub'da aç" : 'Siteyi aç'}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </span>
+      )
+    }
   </div>
-  <p class="project-card__summary">{summary}</p>
-  <ul class="project-card__stack" aria-label="Kullanılan teknolojiler">
-    {stack.map((item) => <li class="pill">{item}</li>)}
-  </ul>
+  {
+    demo && (
+      <div class="pc__demo">
+        <p class="pc__in">{demo.in}</p>
+        <pre class="pc__out"><code>{demo.out.map((l) => <span class={kind(l)}>{l}{'\n'}</span>)}</code></pre>
+      </div>
+    )
+  }
 </article>
 
 <style>
-  .project-card {
+  .pc {
+    position: relative;
     display: grid;
-    gap: var(--space-3);
-    padding: var(--space-5);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem clamp(2rem, 6vw, 5rem);
+    align-items: center;
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-top: 1px solid var(--border);
   }
-  .project-card__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-3);
+  .pc:last-child {
+    border-bottom: 1px solid var(--border);
   }
-  .project-card__links {
-    display: flex;
-    gap: 0.35rem;
-    flex-shrink: 0;
+  .pc__title {
+    font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+    transition: color 0.2s;
   }
-  .project-card__links a {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    color: var(--text-2);
-    transition:
-      color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
-  }
-  .project-card__links a:hover {
+  .pc:hover .pc__title {
     color: var(--accent);
-    border-color: var(--accent-dim);
   }
-  .project-card__summary {
+  .pc__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .pc__sum {
+    margin-top: 0.8rem;
     color: var(--text-2);
-    font-size: 0.97rem;
+    max-width: 50ch;
   }
-  .project-card__stack {
-    list-style: none;
-    padding: 0;
+  .pc__stack {
+    margin-top: 0.6rem;
+    color: var(--text-3);
+    font-size: 0.92rem;
+  }
+  .pc__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+    color: var(--accent);
+    font-weight: 550;
+  }
+  .pc__go svg {
+    transition: transform 0.3s var(--ease-out);
+  }
+  .pc:hover .pc__go svg {
+    transform: translate(3px, -3px);
+  }
+  .pc__demo {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: auto;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.2rem, 2.5vw, 1.9rem);
+    border-radius: 24px;
+    background: var(--bg-1);
+    min-width: 0;
+  }
+  .pc__in {
+    align-self: flex-end;
+    max-width: 92%;
+    padding: 0.6rem 1rem;
+    border-radius: 18px 18px 5px 18px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+  .pc__out {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 0.85rem 1.1rem;
+    border-radius: 18px 18px 18px 5px;
+    background: var(--bg-0);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    color: var(--text-1);
+  }
+  .pc__out .add {
+    color: var(--ok);
+  }
+  .pc__out .del {
+    color: var(--bad);
+  }
+  @media (max-width: 800px) {
+    .pc {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

@@ -1,0 +1,147 @@
+---
+/** Katkı ızgarası, sayaçlar ve son push'lar. Veri build anında GitHub'dan gelir (src/utils/github.ts). */
+import { getActivity, getContributions } from '../../utils/github';
+import { profile } from '../../data/profile';
+
+const [{ days, total, live }, activity] = await Promise.all([getContributions(), getActivity()]);
+const long = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long' });
+const short = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' });
+const label = (n: number, d: string) => `${long.format(new Date(d + 'T12:00:00Z'))}: ${n === 0 ? 'katkı yok' : `${n} katkı`}`;
+/* Sütunlar pazar günü başlar (GitHub ile aynı). */
+const pad = days.length ? new Date(days[0].date + 'T12:00:00Z').getUTCDay() : 0;
+const github = profile.socials.find((s) => s.icon === 'github')!;
+const stats = [
+  { n: total, label: 'katkı, son 12 ay' },
+  { n: activity.repoCount, label: 'açık repo' },
+];
+---
+
+<div class="gh">
+  <div class="gh__top" data-reveal>
+    <h2 id="h-github"><a href={github.url} target="_blank" rel="me noopener">GitHub</a></h2>
+    <ul class="gh__stats">
+      {stats.map((s) => <li><b data-num={s.n}>{s.n}</b> {s.label}</li>)}
+    </ul>
+  </div>
+  <div class="gh__scroll" data-reveal tabindex="0" role="region" aria-label="Katkı takvimi">
+    <div class="cg" data-contrib role="img" aria-label={`Son 12 ayda ${total} katkı${live ? '' : ' (önbellek)'}`}>
+      {Array.from({ length: pad }, () => <i data-l="x" />)}
+      {days.map((d, i) => <i data-l={d.level} title={label(d.count, d.date)} style={`--w:${Math.floor((i + pad) / 7)}`} />)}
+    </div>
+  </div>
+  <ul class="gh__act" data-reveal>
+    {
+      activity.items.map((it) => (
+        <li>
+          <a href={it.url} target="_blank" rel="noopener">{it.name}</a>
+          <time datetime={it.pushedAt}>{short.format(new Date(it.pushedAt))}</time>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="gh__note" data-reveal>İşte yazdığım kod şirketin kapalı depolarında, bu takvimde görünmüyor.</p>
+</div>
+
+<script>
+  import '../../scripts/counters';
+
+  /* Dar ekranda takvim en yeni haftadan başlasın. */
+  const sc = document.querySelector<HTMLElement>('.gh__scroll');
+  if (sc) sc.scrollLeft = sc.scrollWidth;
+</script>
+
+<style>
+  .gh__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-bottom: 1.8rem;
+  }
+  h2 a:hover {
+    color: var(--accent);
+  }
+  .gh__stats {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.2rem;
+    color: var(--text-2);
+  }
+  .gh__stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .gh__stats b {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .gh__scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cg {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    min-width: 760px;
+  }
+  .cg i {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--c0);
+    transition:
+      background 0.5s,
+      transform 0.2s;
+    transition-delay: calc(var(--w, 0) * 14ms), 0s;
+  }
+  .cg i[data-l='x'] {
+    background: transparent;
+  }
+  .cg i:hover {
+    transform: scale(1.35);
+  }
+  .cg:global(.is-in) i[data-l='1'] {
+    background: var(--c1);
+  }
+  .cg:global(.is-in) i[data-l='2'] {
+    background: var(--c2);
+  }
+  .cg:global(.is-in) i[data-l='3'] {
+    background: var(--c3);
+  }
+  .cg:global(.is-in) i[data-l='4'] {
+    background: var(--c4);
+  }
+  .gh__act {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    margin-top: 1.5rem;
+  }
+  .gh__act a {
+    font-weight: 600;
+  }
+  .gh__act a:hover {
+    color: var(--accent);
+  }
+  .gh__note {
+    margin-top: 0.8rem;
+    color: var(--text-3);
+  }
+  .gh__act time {
+    margin-left: 0.4rem;
+    color: var(--text-3);
+  }
+</style>

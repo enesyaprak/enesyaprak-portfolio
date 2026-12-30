@@ -16,26 +16,6 @@ const blog = defineCollection({
   }),
 });
 
-const iconNames = [
-  'amazonwebservices',
-  'ansible',
-  'argo',
-  'docker',
-  'github',
-  'graylog',
-  'githubactions',
-  'gitlab',
-  'grafana',
-  'helm',
-  'kubernetes',
-  'linkedin',
-  'linux',
-  'prometheus',
-  'proxmox',
-  'terraform',
-  'vmware',
-] as const;
-
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
   schema: z.object({
@@ -44,8 +24,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     repo: z.url().optional(),
     url: z.url().optional(),
-    /** Satır başındaki logo; src/icons içindeki dosya adlarından biri. */
-    icon: z.enum(iconNames).optional(),
+    /** Karttaki örnek: ne girer, ne çıkar. */
+    demo: z.object({ in: z.string(), out: z.array(z.string()) }).optional(),
     /** 'devam' → "devam ediyor" rozeti. */
     status: z.enum(['devam', 'yayinda', 'plan']).default('yayinda'),
     featured: z.boolean().default(false),
