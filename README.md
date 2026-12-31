@@ -31,7 +31,7 @@ Node 24 (`.node-version`). TypeScript 5.9'da sabit; `typescript@7` `astro check`
 ## Tema
 
 - Açık tema beyaz-mavi, koyu tema zümrüt (GitHub yeşili). Tokenlar `src/styles/tokens.css`.
-- Seçim `localStorage`'da; ilk boyamadan önce `public/theme.js` uygular (CSP `script-src 'self'` olduğu için harici dosya).
+- Seçim `localStorage`'da; ilk boyamadan önce `public/theme.js` uygular (CSP satır içi script'e izin vermediği için harici dosya; dışarıdan yalnızca Cloudflare ziyaretçi sayacına izin var, bkz. `public/_headers`).
 
 YAML'da iki nokta (`: `) içeren değerleri tırnak içine al.
 
